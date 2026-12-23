@@ -1,0 +1,32 @@
+[
+  {
+    "id": "q1",
+    "query": "If eigenvalues of A are 2 and 5, what are the eigenvalues of 3A - 5I?",
+    "expected_pdf": "Quiz-1, Revision-2.pdf",
+    "expected_page": 4
+  },
+  {
+    "id": "q2",
+    "query": "If v is an eigenvector with eigenvalue lambda, what about 3v?",
+    "expected_pdf": "Quiz-1, Revision-2.pdf",
+    "expected_page": 4
+  },
+  {
+    "id": "q3",
+    "query": "Which question number is about diagonalizability or References?",
+    "expected_pdf": "Quiz-1, Revision-2.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q4",
+    "query": "What is supervised learning and what is the loss function?",
+    "expected_pdf": "Mlf week1 26t3.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q5",
+    "query": "How do Data, Model, and Learning Algorithm relate to each other?",
+    "expected_pdf": "Mlf week1 26t3.pdf",
+    "expected_page": 1
+  }
+]
