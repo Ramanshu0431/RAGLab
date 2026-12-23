@@ -15,7 +15,13 @@ from pathlib import Path
 from typing import Sequence
 
 _HTML_COMMENT_RE = re.compile(r"<!--.*?-->", flags=re.DOTALL)
+_MD_IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _DIAGRAM_NOTE_RE = re.compile(r"\[DIAGRAM:[^\]]*\]", flags=re.IGNORECASE)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_LATEX_TEXT_RE = re.compile(r"\\text\{([^}]*)\}")
+_LATEX_RIGHTARROW_RE = re.compile(r"\\rightarrow(?![a-zA-Z])")
+_LATEX_TIMES_RE = re.compile(r"\\times(?![a-zA-Z])")
+_LATEX_CDOT_RE = re.compile(r"\\cdot(?![a-zA-Z])")
 _DOT_LEADER_RE = re.compile(r"\.{3,}")
 _MARKDOWN_SYMBOL_RE = re.compile(r"[*_#]")
 _WHITESPACE_RE = re.compile(r"\s+")
@@ -40,13 +46,23 @@ def clean_markdown(text: str) -> str:
 
     Strips:
     - HTML comments (e.g. ``<!-- page N -->``)
+    - Markdown image links (``![alt](url)``)
     - ``[DIAGRAM: ...]`` notes
+    - HTML tags (replaced with a single space to preserve table text)
+    - Common LaTeX wrappers (``$``, ``\\text{...}``, ``\\rightarrow``, ``\\times``, ``\\cdot``)
     - Dot leaders (3+ consecutive dots)
     - Markdown emphasis/heading symbols (``*``, ``_``, ``#``)
     And collapses all extra whitespace to single spaces.
     """
     cleaned = _HTML_COMMENT_RE.sub(" ", text)
+    cleaned = _MD_IMAGE_RE.sub("", cleaned)
     cleaned = _DIAGRAM_NOTE_RE.sub(" ", cleaned)
+    cleaned = _HTML_TAG_RE.sub(" ", cleaned)
+    cleaned = _LATEX_TEXT_RE.sub(r"\1", cleaned)
+    cleaned = _LATEX_RIGHTARROW_RE.sub("→", cleaned)
+    cleaned = _LATEX_TIMES_RE.sub("×", cleaned)
+    cleaned = _LATEX_CDOT_RE.sub("·", cleaned)
+    cleaned = cleaned.replace("$", "")
     cleaned = _DOT_LEADER_RE.sub(" ", cleaned)
     cleaned = _MARKDOWN_SYMBOL_RE.sub("", cleaned)
     cleaned = _WHITESPACE_RE.sub(" ", cleaned).strip()
