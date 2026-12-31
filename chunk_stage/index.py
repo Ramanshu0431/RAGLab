@@ -11,6 +11,7 @@ import argparse
 import sys
 from pathlib import Path
 from typing import Sequence
+import subprocess
 
 from .chunkers import STRATEGIES, chunk_markdown
 from .store import DEFAULT_CHROMA_DIR, DEFAULT_EMBED_MODEL, collection_name_for, index_chunks

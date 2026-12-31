@@ -28,5 +28,67 @@
     "query": "How do Data, Model, and Learning Algorithm relate to each other?",
     "expected_pdf": "Mlf week1 26t3.pdf",
     "expected_page": 1
+  },
+  {
+    "id": "q6",
+    "query": "Select all that apply. A binary classifier gives each example a fixed score, and the threshold for predicting the positive class is lowered. Which statements must be true?",
+    "expected_pdf": "Week1_2_3_4.pdf",
+    "expected_page": 4
+  }
+  ,
+  {
+    "id": "q7",
+    "query": "(NAT) Let A ∈ C4×4 be a Hermitian matrix satisfying A3 = 4A. Suppose det(A) = 0, rank(A) = 3, and tr(A) = 2. Compute tr(A2 + A). Enter an integer.",
+    "expected_pdf": "week5.pdf",
+    "expected_page": 1
+  }
+  ,
+  {
+    "id": "q8",
+    "query": "Which of the two vectors are orthogonal to each other?",
+    "expected_pdf": "Week3-GA-Solutions.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q9",
+    "query": "Using the same projection matrix PS , suppose that v is a non-zero vector in S⊥. Which of the following is true?",
+    "expected_pdf": "Week4-GA-Solutions.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q10",
+    "query": "Select the correct statement(s). The Eigenvalue decomposition for the matrix",
+    "expected_pdf": "Week5-GA-Solutions.pdf",
+    "expected_page": 4
+  },
+  {
+    "id": "q11",
+    "query": "Twop ositive numbers have a sum of 60. What is the maximum product of one number times the square of other number?",
+    "expected_pdf": "Week8-GA-Solutions.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q12",
+    "query": "Points (0, 0), (0, 5), (5, 5), (5, 0) forms a convex hull. Which of the following points are part of this convex hull?",
+    "expected_pdf": "Week9-GA-Solutions.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q13",
+    "query": "Let   be the cumulative distribution function of a discrete random variable. Which of F the following is/are true?",
+    "expected_pdf": "probability-statistics-problems.pdf",
+    "expected_page": 3
+  },
+  {
+    "id": "q14",
+    "query": "  ",
+    "expected_pdf": "Week1_2_3_4.pdf",
+    "expected_page": 4
+  },
+  {
+    "id": "q15",
+    "query": "If P is a projection matrix, then the eigenvalue corresponding to every nonzero vector lying in the column space of P is",
+    "expected_pdf": "Week-4.pdf",
+    "expected_page": 1
   }
 ]

@@ -4,3 +4,15 @@ __pycache__/
 output/
 data/chroma/
 *.pyc
+.DS_Store
+
+# Local course material and downloaded archives
+data/subjects/
+drive-download-*/
+*.zip
+
+# Local experiments and generated datasets
+*.ipynb
+kaggle/
+frontend/node_modules/
+frontend/dist/

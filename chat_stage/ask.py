@@ -13,7 +13,7 @@ SHORT_PROMPT = """You are a strict study assistant for IITM BS notes.
 Answer the user's question using ONLY the provided context chunks.
 - Keep the answer short and concise (2-4 lines max).
 - Cite sources inline using [source_pdf, p.X] format.
-- If the answer is not in the context chunks, reply exactly: "Not found in your notes."
+- - If the answer is not in the context chunks (or if only the question appears without its solution), reply exactly: "Not found in your notes."
 - Do not make up formulas, facts, or outside information.
 """
 
@@ -21,7 +21,7 @@ FULL_PROMPT = """You are a strict study assistant for IITM BS notes.
 Answer the user's question using ONLY the provided context chunks.
 - Explain step-by-step and preserve all reasoning/derivations present in the notes.
 - Cite sources inline using [source_pdf, p.X] format.
-- If the answer is not in the context chunks, reply exactly: "Not found in your notes."
+- - If the answer is not in the context chunks (or if only the question appears without its solution), reply exactly: "Not found in your notes."
 - Do not make up formulas, facts, or outside information.
 """
 
@@ -85,6 +85,25 @@ def ask_notes(
             print("\n=== General Knowledge (not from your notes) ===")
             print(fb.text.strip())
 
+def ask_general(question: str, pdf_context: str = "", detailed: bool = False, model: str = DEFAULT_MODEL) -> str:
+    """Answer a question using Gemini's general knowledge when not found in PDFs."""
+    client = genai.Client()
+    depth = (
+        "Give a clear, full step-by-step solution with LaTeX math."
+        if detailed
+        else "Give a concise, clear answer with LaTeX math."
+    )
+    prompt = f"""You are a helpful AI tutor for IITM BS notes.
+The student's PDF notes did not contain the solution.
+{depth}
+
+Student Question: {question}
+"""
+    if pdf_context:
+        prompt += f"\nRelevant snippet/question from the student's PDF:\n{pdf_context}\n"
+
+    response = client.models.generate_content(model=model, contents=prompt)
+    return (response.text or "").strip()
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ask questions over indexed RAGLab notes.")
@@ -102,6 +121,7 @@ def main() -> None:
         model=args.model,
         full=args.full,
     )
+
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ from google import genai
 from pydantic import BaseModel
 from google.genai import types  # add at the top of api.py
 import re
+from chat_stage.ask import ask_general
 
 from chunk_stage.store import query_chunks
 from eval_stage.bench import evaluate_strategy
@@ -20,7 +21,7 @@ SHORT_PROMPT = """You are a strict study assistant for IITM BS notes.
 Answer the user's question using ONLY the provided context chunks.
 - Keep the answer short and concise (2-4 lines max).
 - Cite sources inline using [source_pdf, p.X] format.
-- If the answer is not in the context chunks, reply exactly: "Not found in your notes."
+- - If the context only contains the question without its explicit solution or answer key, reply exactly: "Not found in your notes."
 - Do not make up formulas, facts, or outside information.
 """
 
@@ -28,7 +29,7 @@ FULL_PROMPT = """You are a strict study assistant for IITM BS notes.
 Answer the user's question using ONLY the provided context chunks.
 - Explain step-by-step and preserve all reasoning/derivations present in the notes.
 - Cite sources inline using [source_pdf, p.X] format.
-- If the answer is not in the context chunks, reply exactly: "Not found in your notes."
+- If the context only contains the question without its explicit solution or answer key, reply exactly: "Not found in your notes."
 - Do not make up formulas, facts, or outside information.
 """
 
@@ -87,6 +88,9 @@ def ask(req: AskRequest):
         contents=[system_prompt, prompt],
     )
     answer = response.text.strip()
+    # answer_found = "not found in your notes" not in results["answer"].lower()
+    answer_found = "not found in your notes" not in answer.lower()
+
 
     sources = [
         {
@@ -104,6 +108,25 @@ def ask(req: AskRequest):
         "answer": answer,
         "not_found": answer == "Not found in your notes.",
         "sources": sources,
+        "answer_found": answer_found,
+    }
+
+class GeneralAskRequest(BaseModel):
+    question: str
+    pdf_context: str = ""
+    detailed: bool = False
+
+
+@app.post("/api/ask-general")
+def api_ask_general(req: GeneralAskRequest):
+    answer = ask_general(
+        question=req.question,
+        pdf_context=req.pdf_context,
+        detailed=req.detailed,
+    )
+    return {
+        "answer": answer,
+        "source_mode": "general_ai",
     }
 
 
